@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    height: 100%;
+  }
+  body {
+    height: 100%;
+    background-color: #EFECE6;
+    color: #121214;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    /* Prevent iOS rubber-band overscroll from revealing background */
+    overscroll-behavior: none;
+  }
+  #root {
+    height: 100%;
+  }
+}
+
+/* Vertical writing mode for box side-tag */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A880;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CCA43B;
+}
+
+/* Hide scrollbar while still allowing scroll (track-row for boxes) */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

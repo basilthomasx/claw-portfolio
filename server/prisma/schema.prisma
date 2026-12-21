@@ -1,0 +1,11 @@
+// Prisma Schema — Phase 2.1 Foundation
+// Portfolio domain models will be added in the dedicated database-design phase.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
