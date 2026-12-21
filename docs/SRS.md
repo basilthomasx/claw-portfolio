@@ -4,9 +4,10 @@
 | Field | Value |
 |---|---|
 | **Document standard** | IEEE 830 section organization |
-| **Version** | 1.0 (Draft) |
+| **Version** | 1.1 (Updated Baseline) |
 | **Prepared** | 21 December 2026 |
-| **Status** | Baseline derived from inspected repository (`client/`, `server/`, `ai-service/`) |
+| **Repository** | `https://github.com/basilthomasx/claw-portfolio` |
+| **Status** | Verified baseline derived from inspected repository (`client/`, `server/`, `ai-service/`) |
 
 > A formatted PDF version of this specification (including system architecture & sequence diagrams) is available at [Basil_Thomas_Claw_Portfolio_SRS.pdf](./Basil_Thomas_Claw_Portfolio_SRS.pdf).
 
@@ -35,6 +36,7 @@ This SRS defines the requirements for the **Basil Thomas Interactive Claw-Machin
 - **Portfolio Presentation (`FR-001`–`FR-012`):** Full-screen claw stage, 8 selectable boxes, GSAP mechanical grab/lift/return sequence with `isOperating` guard, keyboard & HUD controls, glowing blob `PORTFOLIO` typography, Web Audio sound toggle, and verified Basil Thomas content across all 8 modals.
 - **Backend Foundation (`FR-020`–`FR-025`):** Versioned `/api/v1` REST API, server & PostgreSQL health checks, 404/error handling, graceful shutdown.
 - **AI Market Evaluator (`FR-030`–`FR-036`):** Dedicated `AI EVALUATOR` modal, free-text target role + mandatory job description, word-boundary matching (preventing false positives), honest `0%` / `Low / Outside Domain` reporting for unrelated domains, and clear outage status handling.
+- **Local-Only Dev Admin (`FR-040`–`FR-043`):** Development-only visual editor at `http://localhost:5173/admin` (tree-shaken out of production builds) backed by dev-only `/api/v1/admin/*` routes (`GET /portfolio`, `POST/PUT/DELETE /projects`, `PUT /profile`) writing validated changes directly to `client/src/data/portfolio.json` with zero public login page.
 
 ## 5. Non-Functional Requirements (`NFR-001`–`NFR-010`)
 Performance (ref-based CSS custom properties for `mousemove`, GSAP cleanup on unmount), Reliability, Security (Helmet, CORS, 10kb body limits, Zod validation, server-side secrets), Privacy, Accessibility, Compatibility, Maintainability, Data Integrity (`0–100` bounded scores), Usability, and Observability.
